@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import androidx.core.app.NotificationCompat
 import com.nyosegawa.alarm.R
 import com.nyosegawa.alarm.ui.Formats
@@ -62,7 +63,7 @@ object Notifications {
             append(Formats.eventTimeRange(first.begin, first.end, first.allDay))
             if (first.location.isNotBlank()) append(" · ").append(first.location)
         }
-        return NotificationCompat.Builder(context, CHANNEL_RINGING)
+        val builder = NotificationCompat.Builder(context, CHANNEL_RINGING)
             .setSmallIcon(R.drawable.ic_stat_alarm)
             .setContentTitle(title)
             .setContentText(text)
@@ -77,6 +78,13 @@ object Notifications {
             .setFullScreenIntent(fullScreen, true)
             .addAction(0, context.getString(R.string.action_stop), stop)
             .addAction(0, context.getString(R.string.action_snooze, 5), snooze)
-            .build()
+            // Android 14+ lets the user swipe away a foreground service notification even when
+            // it is ongoing. Treat the swipe as stop, as the Clock app does, so the alarm
+            // does not keep ringing with no notification left to stop it from.
+            .setDeleteIntent(stop)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            builder.setSubText(context.getString(R.string.notification_swipe_to_stop))
+        }
+        return builder.build()
     }
 }

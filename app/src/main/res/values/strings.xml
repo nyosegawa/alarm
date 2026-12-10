@@ -5,6 +5,7 @@
     <string name="channel_ringing_description">予定の前に鳴るアラーム</string>
     <string name="notification_title_multiple">%1$s ほか%2$d件</string>
     <string name="action_stop">止める</string>
+    <string name="notification_swipe_to_stop">スワイプすると止まります</string>
     <string name="action_snooze">%1$d分後にもう一度</string>
     <string name="widget_label">次のアラーム</string>
     <string name="widget_description">次に鳴るアラームと、このあとの予定を表示します</string>
